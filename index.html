@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoWave — Editor de Video, Audio y Stickers (Android)</title>
+  <meta name="description" content="Edita video y audio en tu teléfono con Audio Studio, keyframes, extracción de audio y creador de stickers con sonido para WhatsApp. Procesamiento 100% local en tu dispositivo." />
+  <meta property="og:title" content="VideoWave — Editor de Video y Audio para Android" />
+  <meta property="og:description" content="Editor completo de video, audio profesional, keyframes y stickers con sonido para WhatsApp. Gratis para Android." />
+  <meta property="og:image" content="https://videowave-studio.github.io/logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root {
+      --bg: #0A0B10;
+      --surface: #12141D;
+      --card: #181B27;
+      --border: #272B3C;
+      --ink: #F4F6FB;
+      --muted: #9BA3B8;
+      --accent: #38BDF8;
+      --accent-2: #22D3EE;
+      --green: #34D399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(640px 340px at 50% -90px, rgba(56, 189, 248, 0.18), transparent 70%),
+        radial-gradient(520px 280px at 85% 15%, rgba(52, 211, 153, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 28px 18px 56px; }
+    .hero {
+      text-align: center;
+      padding: 30px 20px 32px;
+      background: linear-gradient(180deg, rgba(24, 27, 39, 0.92), rgba(18, 20, 29, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .logo {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      border-radius: 24px;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.5));
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--accent); }
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(15px, 3.6vw, 17.5px);
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06121A;
+      font-size: 16.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(56, 189, 248, 0.42);
+    }
+    .meta-row { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .meta-row strong { color: var(--ink); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .section { margin-top: 28px; }
+    .section-title { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--ink); }
+    .card p { font-size: 13.8px; color: var(--muted); }
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+    }
+    .steps ol { padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .steps li { margin-bottom: 8px; }
+    .steps strong { color: var(--ink); }
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="./logo.png" alt="Logo VideoWave" class="logo" />
+      <div class="pill">Android 8.0+ · ARM64 · 100% Local</div>
+      <h1>Edita video y audio con <span>VideoWave</span></h1>
+      <p class="subtitle">
+        Editor completo de video en tu teléfono con <strong>Audio Studio</strong>, keyframes fluidos, extracción de audio y creador de stickers con sonido para WhatsApp.
+      </p>
+      <a class="cta-primary" href="./VideoWave-android.apk" download="VideoWave-1.0-android-arm64.apk">
+        Descargar APK para Android
+      </a>
+      <p class="meta-row">
+        Versión <strong>1.0</strong> · Motor nativo Rust + FFmpeg (arm64-v8a) · ~45 MB
+      </p>
+      <div class="chips">
+        <span class="chip">Sin marca de agua</span>
+        <span class="chip">Procesamiento local</span>
+        <span class="chip">Audio Studio &amp; EQ</span>
+        <span class="chip">Stickers con audio</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Funciones principales</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Audio Studio</h3>
+          <p>Ajusta volumen, compresor, ecualizador y alineación por recorte o para todo el proyecto, con onda grande en escala perceptual dB.</p>
+        </div>
+        <div class="card">
+          <h3>Keyframes y encuadre</h3>
+          <p>Zoom y paneo táctil en la vista previa con keyframes (rombos) interpolados de forma fluida sin congelar la reproducción.</p>
+        </div>
+        <div class="card">
+          <h3>Recorte rápido</h3>
+          <p>Elimina a la izquierda, parte clips o elimina a la derecha con galería interna rápida y recepción directa de videos compartidos.</p>
+        </div>
+        <div class="card">
+          <h3>Extraer y exportar audio</h3>
+          <p>Extrae el audio de cualquier video y exporta solo audio en MP3 (320/128), M4A o WAV directo a Music/VideoWave.</p>
+        </div>
+        <div class="card">
+          <h3>Stickers con sonido</h3>
+          <p>Crea stickers animados con audio de hasta 10 segundos para WhatsApp, individualmente o por lotes desde tus recortes.</p>
+        </div>
+        <div class="card">
+          <h3>100% en tu dispositivo</h3>
+          <p>Todo el procesamiento se ejecuta en tu celular usando un motor nativo optimizado para ARM64. Tus videos no salen de tu equipo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Cómo instalar</h2>
+      <div class="steps">
+        <ol>
+          <li>Toca <strong>Descargar APK para Android</strong> arriba.</li>
+          <li>Abre el archivo descargado (<code>VideoWave-1.0-android-arm64.apk</code>).</li>
+          <li>Si Android lo solicita, activa <strong>Permitir instalar apps de esta fuente</strong>.</li>
+          <li>Pulsa <strong>Instalar</strong> y abre <strong>VideoWave</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        VideoWave es software libre derivado de Concat bajo licencia <strong>AGPL-3.0-or-later</strong> ·
+        <a href="./privacy-policy.html">Política de Privacidad</a>
+      </p>
+      <p style="margin-top: 6px;">Paquete Android: <code>com.videowave.editor</code></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "latestVersionCode": 16777741,
+  "latestVersionName": "1.0",
+  "engineVersion": "0.2.13",
+  "downloadUrl": "https://videowave-studio.github.io/VideoWave-android.apk",
+  "releaseNotes": "Lanzamiento inicial de VideoWave v1.0 para Android (arm64): Audio Studio, keyframes fluidos, recorte rápido, extracción/exportación de audio y creador de stickers con sonido para WhatsApp."
+}
